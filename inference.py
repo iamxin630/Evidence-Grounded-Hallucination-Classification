@@ -6,7 +6,7 @@ Pipeline
 2. Retrieve top-K evidence chunks per review sentence (same RAG as training).
 3. Load the trained QLoRA adapter.
 4. Generate predictions (class name) for each test row.
-5. Write hw3_314707048.csv to the project root.
+5. Write predictions.csv to the project root.
 
 Run:
     conda activate AI
@@ -144,7 +144,6 @@ def find_split(paper_id: str) -> str | None:
     return None
 
 # ── Config ───────────────────────────────────────────────────────────────────
-STUDENT_ID   = "314707048"
 ADAPTER_DIR  = os.path.join(os.path.dirname(os.path.abspath(__file__)), "adapter_checkpoint")
 EMBED_MODEL  = "BAAI/bge-small-en-v1.5"
 
@@ -372,7 +371,7 @@ def main() -> None:
     # 7. Save submission
     submission = pd.DataFrame({"id": test_df["id"], "label": predictions})
     out_path   = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), f"hw3_{STUDENT_ID}.csv"
+        os.path.dirname(os.path.abspath(__file__)), "predictions.csv"
     )
     submission.to_csv(out_path, index=False)
     print(f"\nSubmission saved → {out_path}")
