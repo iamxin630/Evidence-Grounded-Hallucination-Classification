@@ -1,0 +1,8 @@
+adapter_checkpoint/
+training_output/
+cache/
+__pycache__/
+*.pt
+*.pth
+*.safetensors
+data/
