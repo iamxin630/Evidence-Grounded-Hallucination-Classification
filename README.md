@@ -79,7 +79,7 @@ Python 3.10+ · PyTorch · Transformers · Unsloth · PEFT／TRL（QLoRA、SFT�
 ├── train.py            # 訓練：PDF 解析 → 證據檢索 → oversampling → QLoRA 微調 → dev macro F1
 ├── inference.py        # 推論：自包含完整流程，輸出預測 CSV
 ├── parse.py            # PDF 文字抽取與分塊（train.py 使用；inference.py 內嵌相同邏輯）
-├── <預測結果>.csv       # test set 預測結果（1,778 筆，id + label）
+├── predictions.csv       # test set 預測結果（1,778 筆，id + label）
 ├── requirements.txt    # Python 依賴
 └── README.md
 ```
